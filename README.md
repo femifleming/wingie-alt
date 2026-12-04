@@ -27,7 +27,8 @@ the stock resonator (within 0.05 dB). **They have not yet been run on a Wingie.*
 
 ## Flashing
 
-Connect the Wingie with a USB-C data cable.
+Put the downloaded images in a `dist/` folder inside this one (that is where `tools/flash.sh` looks), then connect the
+Wingie with a USB-C data cable.
 
 ```
 tools/flash.sh fish                       # or 1-8, or a name: wingiequantus, knot, fourbit, ground,
