@@ -4,16 +4,16 @@ Eight alternative firmwares for the [Meng Qi Wingie2](https://github.com/mengqim
 acts, the Ciat-Lonbarde instruments, Xenakis, Lucier, relabi and the ground beneath our feet. The eighth is a small
 language to write your own.
 
-| | firmware | image (after `tools/build.sh`) |
+| | firmware | image (from the releases page, or `tools/build.sh`) |
 |---|---|---|
-| 1 | Wingiequantus | `dist/wingie-alt-1-wingiequantus.bin` |
-| 2 | Knot | `dist/wingie-alt-2-knot.bin` |
-| 3 | Four Bit Modulo | `dist/wingie-alt-3-fourbit.bin` |
-| 4 | Tuned to the Ground | `dist/wingie-alt-4-ground.bin` |
-| 5 | Relabi | `dist/wingie-alt-5-relabi.bin` |
-| 6 | Metastaseis | `dist/wingie-alt-6-metastaseis.bin` |
-| 7 | Talking Drum | `dist/wingie-alt-7-talkingdrum.bin` |
-| 8 | Fish for Wingie (the language; programs in `fish/`) | `dist/wingie-alt-8-fish.bin` |
+| 1 | Wingiequantus | `wingie-alt-1-wingiequantus.bin` |
+| 2 | Knot | `wingie-alt-2-knot.bin` |
+| 3 | Four Bit Modulo | `wingie-alt-3-fourbit.bin` |
+| 4 | Tuned to the Ground | `wingie-alt-4-ground.bin` |
+| 5 | Relabi | `wingie-alt-5-relabi.bin` |
+| 6 | Metastaseis | `wingie-alt-6-metastaseis.bin` |
+| 7 | Talking Drum | `wingie-alt-7-talkingdrum.bin` |
+| 8 | Fish for Wingie (the language; programs in `fish/`) | `wingie-alt-8-fish.bin` |
 
 The manual is [`manual/wingie-alt-manual.pdf`](manual/wingie-alt-manual.pdf); `demos/` has a short recording of each
 firmware, rendered on a computer from the same code that runs on the Wingie.
@@ -35,8 +35,8 @@ tools/flash.sh fish                       # or 1-8, or a name: wingiequantus, kn
 tools/flash.sh 4 /dev/cu.usbserial-110    # name the port if there are several
 ```
 
-The images are not kept in this repository: build them with `tools/build.sh` (below), which writes them to `dist/`.
-They are complete (bootloader, partition table and app in one file, written at address 0), so any
+The eight images are on the [releases page](https://github.com/femifleming/wingie-alt/releases) (or build them with
+`tools/build.sh`, below, which writes them to `dist/`). They are complete (bootloader, partition table and app in one file, written at address 0), so any
 ESP32 flasher works:
 `esptool.py --chip esp32 --baud 460800 write_flash --flash_mode dio --flash_freq 80m --flash_size 4MB 0x0 dist/wingie-alt-8-fish.bin`.
 Use 460800 baud. To go back to the stock firmware use Meng Qi's web flasher (`Tools/wingie_flasher.html` in his
