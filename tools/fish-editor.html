@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fish for wingie — editor</title>
+<style>
+  :root { --ink: #1d1b18; --paper: #f4f1ea; --dim: #8a8478; --accent: #b8412c; --ok: #3d6b3a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); background: var(--paper); }
+  header { display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid #d8d2c4; }
+  header h1 { font-size: 15px; margin: 0 12px 0 0; letter-spacing: .02em; }
+  button { font: inherit; background: none; border: 1px solid var(--ink); padding: 4px 10px; cursor: pointer; }
+  button:hover { background: var(--ink); color: var(--paper); }
+  button.primary { background: var(--ink); color: var(--paper); }
+  #status { color: var(--dim); }
+  main { display: grid; grid-template-columns: 1fr 380px; height: calc(100vh - 52px); }
+  #code { width: 100%; height: 100%; border: 0; padding: 16px; font: 14px/1.5 ui-monospace, Menlo, monospace; background: #fbf9f4; color: var(--ink); resize: none; outline: none; tab-size: 2; }
+  aside { border-left: 1px solid #d8d2c4; display: flex; flex-direction: column; min-height: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #d8d2c4; align-items: center; }
+  .row span { color: var(--dim); margin-right: 4px; }
+  .slot { width: 34px; padding: 4px 0; }
+  #log { flex: 1; overflow: auto; padding: 10px 12px; white-space: pre-wrap; font-size: 12.5px; }
+  .err { color: var(--accent); } .ok { color: var(--ok); } .me { color: var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <h1>fish for wingie</h1>
+  <button id="connect" class="primary">connect</button>
+  <button id="run" title="Cmd/Ctrl+Enter">run ⏎</button>
+  <span id="status">not connected — Chrome or Edge, Wingie on USB, Fish firmware</span>
+</header>
+<main>
+  <textarea id="code" spellcheck="false">{ ; my first fish
+  ; keys pick the note, Mix fader blends dry / wet
+  (left  (plus (times (ring (mic) (note) 0) (bar))   (times (mic) (minus 1 (bar)))))
+  (right (plus (times (ringb (micb) (noteb) 0) (bar)) (times (micb) (minus 1 (bar)))))
+}</textarea>
+  <aside>
+    <div class="row"><span>load</span><span id="loads"></span></div>
+    <div class="row"><span>save to</span><span id="saves"></span></div>
+    <div class="row"><button data-cmd="ls">ls</button><button data-cmd="cat">cat</button><button data-cmd="stat">stat</button><button data-cmd="cpu">cpu</button><button data-cmd="words">words</button><button data-cmd="info">info</button><button id="clear">clear log</button></div>
+    <div id="log"></div>
+  </aside>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+let port, writer, reader;
+const log = (text, cls) => { const d = document.createElement('div'); d.textContent = text; if (cls) d.className = cls; $('#log').append(d); $('#log').scrollTop = 1e9; };
+for (let i = 0; i < 12; i++) {
+  const l = document.createElement('button'); l.className = 'slot'; l.textContent = i; l.onclick = () => send(`load ${i}`); $('#loads').append(l);
+  const s = document.createElement('button'); s.className = 'slot'; s.textContent = i;
+  s.onclick = async () => { if (confirm(`Save the running program to slot ${i}?`)) send(`save ${i}`); }; $('#saves').append(s);
+}
+async function send(text) {
+  if (!writer) { log('connect first', 'err'); return; }
+  log('> ' + text.split('\n')[0] + (text.includes('\n') ? ' …' : ''), 'me');
+  // one line at a time, the way the Wingie reads it
+  for (const line of text.split('\n')) { await writer.write(new TextEncoder().encode(line + '\n')); await new Promise(r => setTimeout(r, 4)); }
+}
+async function readLoop() {
+  let buf = '';
+  const dec = new TextDecoder();
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value);
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const line = buf.slice(0, i).replace('\r', ''); buf = buf.slice(i + 1);
+      if (!line) continue;
+      if (line.startsWith('cat ') || line === '') continue;
+      log(line, line.startsWith('error') || line.startsWith('!') ? 'err' : line.startsWith('ok') ? 'ok' : '');
+      if (catting && !line.startsWith('ok')) catBuf.push(line);
+    }
+  }
+}
+let catting = false, catBuf = [];
+$('#connect').onclick = async () => {
+  if (!('serial' in navigator)) { log('this browser has no Web Serial: use desktop Chrome or Edge', 'err'); return; }
+  port = await navigator.serial.requestPort();
+  await port.open({ baudRate: 115200 });
+  writer = port.writable.getWriter(); reader = port.readable.getReader();
+  $('#status').textContent = 'connected'; readLoop();
+  setTimeout(() => send('info'), 300);
+};
+$('#run').onclick = () => { const t = $('#code').value.trim(); if (!t.startsWith('{')) { log('a program starts with {', 'err'); return; } send(t); };
+document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => {
+  if (b.dataset.cmd === 'cat') { catting = true; catBuf = []; send('cat'); setTimeout(() => { catting = false; if (catBuf.length) $('#code').value = catBuf.join('\n'); }, 700); }
+  else send(b.dataset.cmd);
+});
+$('#clear').onclick = () => $('#log').textContent = '';
+$('#code').addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); $('#run').click(); }
+  if (e.key === 'Tab') { e.preventDefault(); const t = e.target, p = t.selectionStart; t.setRangeText('  ', p, t.selectionEnd, 'end'); }
+});
+</script>
+</body>
+</html>

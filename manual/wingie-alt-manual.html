@@ -1,0 +1,360 @@
+<!doctype html><html><head><meta charset="utf-8"><title>wingie-alt manual</title><style>
+@page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+@page :first { margin: 0; }
+:root { --ink:#1e1c19; --dim:#7b7466; --rule:#d6cfbf; --paper:#fbf8f1; --acc:#a8432a; --soft:#f1ece0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; font: 10.2pt/1.5 "Iowan Old Style", "Palatino", Georgia, serif; color: var(--ink); }
+code, pre, .mono { font-family: "SF Mono", Menlo, ui-monospace, monospace; font-size: 8.6pt; }
+h1,h2,h3 { font-family: "Avenir Next", "Helvetica Neue", Helvetica, sans-serif; font-weight: 600; letter-spacing: .01em; }
+h2 { font-size: 19pt; margin: 0; line-height: 1.1; }
+h3 { font-size: 10.5pt; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); }
+p { margin: 0 0 8px; }
+a { color: inherit; }
+.cover { height: 297mm; padding: 26mm 20mm; background: var(--ink); color: var(--paper); display:flex; flex-direction:column; justify-content:space-between; page-break-after: always; }
+.cover h1 { font-size: 42pt; line-height: 1; margin: 0 0 10px; letter-spacing: -.01em; }
+.cover .sub { font-size: 14pt; color: #d9d1bf; max-width: 120mm; }
+.cover ol { columns: 2; font: 11pt/1.9 "Avenir Next", Helvetica, sans-serif; padding-left: 18px; margin: 0; color:#efe8d8; }
+.cover .foot { font: 8.5pt "Avenir Next", Helvetica, sans-serif; color: #a49c8a; }
+.cover .rule { height: 1px; background: #4a463e; margin: 14px 0; }
+section { page-break-before: always; }
+section.first { page-break-before: auto; }
+.fwhead { display:flex; gap: 14px; align-items: flex-start; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px; margin-bottom: 10px; position: relative; }
+.num { font: 600 30pt/0.9 "Avenir Next", Helvetica, sans-serif; color: var(--acc); min-width: 30px; }
+.tag { margin: 3px 0 0; color: var(--dim); font-style: italic; }
+.file { position:absolute; right:0; top:2px; font: 7.5pt "SF Mono", Menlo, monospace; color: var(--dim); }
+.idea { font-size: 10.4pt; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 4px; }
+td, th { text-align:left; vertical-align: top; padding: 4.5px 8px 4.5px 0; border-bottom: 1px solid var(--rule); }
+th { font: 600 7.8pt "Avenir Next", Helvetica, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+table.ctl td:first-child { width: 33%; font-family: "Avenir Next", Helvetica, sans-serif; font-size: 9pt; }
+table.words td:first-child { width: 36%; white-space: nowrap; }
+table.words td:last-child { width: 7%; color: var(--dim); text-align: right; font: 8pt "SF Mono", Menlo, monospace; }
+table.words { page-break-inside: auto; } table.words tr { page-break-inside: avoid; }
+table.narrow td:first-child { width: 18%; }
+.maps svg { width: 88%; height: auto; margin: 6px 0 0 0; display: block; page-break-inside: avoid; }
+h3 { page-break-after: avoid; break-after: avoid; } ul.tips { page-break-inside: avoid; }
+.fw table.ctl td { padding-top: 3.5px; padding-bottom: 3.5px; }
+svg .w { fill: #fff; stroke: #8f8676; } svg .b { fill: #3c3933; stroke: #3c3933; }
+svg .w.u { fill: #f6e3d9; stroke: var(--acc); } svg .b.u { fill: var(--acc); stroke: var(--acc); }
+svg .kn { font: 9px "Avenir Next", Helvetica, sans-serif; text-anchor: middle; fill: #7b7466; } svg .kb { fill: #e8e0cf; }
+svg .lb { font: 10px "Avenir Next", Helvetica, sans-serif; text-anchor: middle; fill: var(--ink); }
+svg .kt { font: 600 10px "Avenir Next", Helvetica, sans-serif; letter-spacing: .06em; fill: var(--acc); text-transform: uppercase; }
+svg .ld { stroke: #c9c0ad; stroke-width: 1; }
+ul.tips { margin: 0; padding-left: 16px; } ul.tips li { margin-bottom: 4px; }
+.box { background: var(--soft); padding: 10px 12px; border-left: 3px solid var(--acc); margin: 10px 0; page-break-inside: avoid; }
+.box.warn { border-left-color: #c58a12; }
+pre { background: var(--soft); padding: 8px 10px; margin: 6px 0; white-space: pre-wrap; line-height: 1.45; page-break-inside: avoid; }
+.prog { page-break-inside: avoid; margin-bottom: 8px; }
+.ph { font: 600 9pt "Avenir Next", Helvetica, sans-serif; margin-top: 8px; } .ph span { color: var(--acc); margin-right: 6px; }
+.two { display: block; }
+.small { font-size: 9pt; color: var(--dim); }
+h2.big { font-size: 24pt; margin-bottom: 10px; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px; }
+</style></head><body>
+<div class="cover">
+  <div>
+    <div class="foot">wingie-alt 1.0.0 · alternative firmwares for the Meng Qi Wingie2</div>
+    <div class="rule"></div>
+    <h1>Eight Wingies</h1>
+    <p class="sub">Alternative firmwares for the Meng Qi Wingie2, drawn from ritual sonic acts, the Ciat-Lonbarde
+    instruments, Xenakis, Lucier, relabi and the ground beneath our feet. The eighth is a language to write your own.</p>
+  </div>
+  <ol><li>Wingiequantus</li><li>Knot</li><li>Four Bit Modulo</li><li>Tuned to the Ground</li><li>Relabi</li><li>Metastaseis</li><li>Talking Drum</li><li>Fish for Wingie</li></ol>
+  <div class="foot">Built on Meng Qi's open-source Wingie2 firmware (GPLv3): the pins, codec setup and resonator maths are his,
+  ported to C++. The stock firmware can always be put back (page 2).</div>
+</div>
+
+<section class="first">
+<h2 class="big">Before you start</h2>
+<p>Each firmware is a separate image. Flash one, play it, flash another. Nothing here changes the hardware, and the
+stock firmware goes back on the same way.</p>
+<h3>Flashing</h3>
+<p>Connect the Wingie with a USB-C <i>data</i> cable. From the <code>wingie-alt</code> folder:</p>
+<pre>tools/flash.sh fish            # or 1–8, or a name: wingiequantus, knot, fourbit, ground,
+                               #   relabi, metastaseis, talkingdrum, fish
+tools/flash.sh 4 /dev/cu.usbserial-110    # name the port if there are several</pre>
+<p>The images in <code>dist/</code> are complete (bootloader, partition table and app in one file, written at address 0),
+so any ESP32 flasher works too: <code>esptool.py --chip esp32 --baud 460800 write_flash --flash_mode dio
+--flash_freq 80m --flash_size 4MB 0x0 dist/wingie-alt-8-fish.bin</code>. Use 460800 baud; the Wingie's USB chip is unreliable at 921600.</p>
+<h3>Going back to the stock firmware</h3>
+<p>Use Meng Qi's web flasher, <code>Tools/wingie_flasher.html</code> in github.com/mengqimusic/Wingie2 (Chrome, over USB), or the
+release files on that repository's Releases page. The stock settings live in a different place from these firmwares', so they are untouched.</p>
+<div class="box warn"><b>How far these have been tested.</b> Every firmware builds for the Wingie's ESP32 with the
+toolchain Meng Qi uses (Arduino ESP32 core 2.0.4), and the sound engine of every firmware runs in a test suite on a computer: 382
+checks, including a sample-for-sample comparison with the stock resonator (within 0.05 dB). They have <b>not yet been run on a
+Wingie</b>. The first time you flash one, run <code>python3 tools/smoke.py</code>: it reports the real CPU load on your unit, and for Fish it tries all twelve programs.
+On the computer every firmware costs 0.6–0.85× the stock DSP; Fish programs are kept under 1.5×, and if one is ever too heavy for the Wingie, it falls back to the previous program by itself.</div>
+<h3>Hearing them first</h3>
+<p><code>demos/</code> has a short recording of each firmware, rendered on the computer from the same code that runs on the Wingie, with a made-up "place" as the input (traffic rumble, room resonances, claps).</p>
+</section>
+
+<section>
+<h2 class="big">The panel, in every firmware</h2>
+<table class="ctl"><tr><td><b>Mix · Decay · Volume</b></td><td>As on the stock firmware (dry/wet, resonator decay 0.1–10 s, input level). Fish: Volume is the master output level; Mix and Decay are yours.</td></tr><tr><td><b>Keys</b></td><td>Each firmware says what they do. While a Mode button is held, keys become that firmware's shift functions instead.</td></tr><tr><td><b>Tap a Mode button</b></td><td>Press and release within 0.6 s without touching a key: that firmware's main action for that side.</td></tr><tr><td><b>Hold a Mode button + key</b></td><td>Shift functions. Holding the LEFT Mode button sets things for the left side, the RIGHT one for the right side; the left and right keyboards then carry two different pages of functions.</td></tr><tr><td><b>Both Mode buttons, 3 s</b></td><td>Save the firmware's settings (both LEDs go white). They come back at power-up.</td></tr><tr><td><b>Both Mode buttons at power-up</b></td><td>Forget this firmware's saved settings.</td></tr><tr><td><b>Octave switches</b></td><td>Octave of that side, unless a firmware says otherwise.</td></tr><tr><td><b>Source switch</b></td><td>Microphone or line in, as stock.</td></tr><tr><td><b>LEDs</b></td><td>The Wingie's LEDs always glow red underneath; the firmwares add yellow, purple or white. <i>Red means resting.</i></td></tr><tr><td><b>MIDI in</b></td><td>Channel 1 notes play the left keys, channel 2 the right keys. CC 11 / 1 / 7 move Mix / Decay / Volume until the fader is touched again. Fish also reads every note, velocity, pressure and CC.</td></tr><tr><td><b>USB serial</b></td><td>115200 baud. <code>info</code> prints the firmware and its CPU load; <code>cpu</code> the load and peak. Fish has a whole language here (chapter 8).</td></tr></table>
+<div class="maps"><svg class="keys" viewBox="0 0 560 172" xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="kt">key numbers used in this manual (C = 0 … B = 11)</text><rect x="1.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="40.0" y="68" class="kn">0</text><rect x="81.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="120.0" y="68" class="kn">2</text><rect x="161.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="200.0" y="68" class="kn">4</text><rect x="241.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="280.0" y="68" class="kn">5</text><rect x="321.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="360.0" y="68" class="kn">7</text><rect x="401.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="440.0" y="68" class="kn">9</text><rect x="481.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="520.0" y="68" class="kn">11</text><rect x="56.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="80.0" y="46" class="kn kb">1</text><rect x="136.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="160.0" y="46" class="kn kb">3</text><rect x="296.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="320.0" y="46" class="kn kb">6</text><rect x="376.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="400.0" y="46" class="kn kb">8</text><rect x="456.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="480.0" y="46" class="kn kb">10</text><line x1="40.0" y1="74" x2="40.0" y2="88" class="ld"/><text x="40.0" y="100" class="lb">0</text><line x1="80.0" y1="52" x2="80.0" y2="128" class="ld"/><text x="80.0" y="140" class="lb">1</text><line x1="120.0" y1="74" x2="120.0" y2="88" class="ld"/><text x="120.0" y="100" class="lb">2</text><line x1="160.0" y1="52" x2="160.0" y2="128" class="ld"/><text x="160.0" y="140" class="lb">3</text><line x1="200.0" y1="74" x2="200.0" y2="88" class="ld"/><text x="200.0" y="100" class="lb">4</text><line x1="280.0" y1="74" x2="280.0" y2="88" class="ld"/><text x="280.0" y="100" class="lb">5</text><line x1="320.0" y1="52" x2="320.0" y2="128" class="ld"/><text x="320.0" y="140" class="lb">6</text><line x1="360.0" y1="74" x2="360.0" y2="88" class="ld"/><text x="360.0" y="100" class="lb">7</text><line x1="400.0" y1="52" x2="400.0" y2="128" class="ld"/><text x="400.0" y="140" class="lb">8</text><line x1="440.0" y1="74" x2="440.0" y2="88" class="ld"/><text x="440.0" y="100" class="lb">9</text><line x1="480.0" y1="52" x2="480.0" y2="128" class="ld"/><text x="480.0" y="140" class="lb">10</text><line x1="520.0" y1="74" x2="520.0" y2="88" class="ld"/><text x="520.0" y="100" class="lb">11</text></svg></div>
+</section>
+
+
+<section class="fw">
+  <div class="fwhead"><span class="num">1</span><div><h2>Wingiequantus</h2><p class="tag">The Wingie → Cocoquantus chain, in one hand.</p></div>
+  <span class="file">dist/wingie-alt-1-wingiequantus.bin</span></div>
+  <p class="idea">Almost every patch in <i>Thanks to the Ground Beneath My Feet</i> runs the Wingie into the
+    Cocoquantus: BATH, DIGITAMBLAMAH, <i>Pleasantly Drunk, With Wings</i>, <i>the cybernetics of the
+    Grey black</i>. This firmware puts that chain inside the Wingie. Each side keeps the stock resonator
+    and feeds an 8-bit delay modelled on the Coco: the buffer length is fixed and the
+    <b>clock</b> sets the delay, so slowing it lengthens the delay and drops the pitch of what is
+    already in the loop, like tape. A ring of five slow "petals", after the Quantussy, pans the two
+    delay levels against each other (verso / inverso, as in BATH) and wobbles the clocks.</p>
+  <table class="ctl"><tr><td><b>Keys</b></td><td>Pick that side's note (string harmonics, like stock String mode).</td></tr><tr><td><b>Tap Mode</b></td><td>Freeze / unfreeze that side's loop. Frozen = purple.</td></tr><tr><td><b>Hold Mode + left keyboard</b></td><td>That side's Coco clock. Key 0 = slowest (≈18 s, deep and grainy) … key 11 = fastest (≈1.1 s).</td></tr><tr><td><b>Hold Mode + right keyboard</b></td><td>Functions for that side, see the map.</td></tr><tr><td><b>Octave switch</b></td><td>Octave of that side's resonator.</td></tr><tr><td><b>Faders</b></td><td>Mix = dry ↔ resonator+delay · Decay = resonator decay · Volume = input level (stock).</td></tr><tr><td><b>LEDs</b></td><td>White when that side's delay is loud in the verso/inverso swing, red when it is quiet; purple = frozen; yellow flash = setting changed.</td></tr></table>
+  
+  <div class="maps"><svg class="keys" viewBox="0 0 560 172" xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="kt">Hold Mode + LEFT keyboard: Coco clock</text><rect x="1.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="40.0" y="68" class="kn">0</text><rect x="81.0" y="20" width="78.0" height="54" rx="3" class="w"/><text x="120.0" y="68" class="kn">2</text><rect x="161.0" y="20" width="78.0" height="54" rx="3" class="w"/><text x="200.0" y="68" class="kn">4</text><rect x="241.0" y="20" width="78.0" height="54" rx="3" class="w"/><text x="280.0" y="68" class="kn">5</text><rect x="321.0" y="20" width="78.0" height="54" rx="3" class="w"/><text x="360.0" y="68" class="kn">7</text><rect x="401.0" y="20" width="78.0" height="54" rx="3" class="w"/><text x="440.0" y="68" class="kn">9</text><rect x="481.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="520.0" y="68" class="kn">11</text><rect x="56.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="80.0" y="46" class="kn kb">1</text><rect x="136.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="160.0" y="46" class="kn kb">3</text><rect x="296.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="320.0" y="46" class="kn kb">6</text><rect x="376.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="400.0" y="46" class="kn kb">8</text><rect x="456.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="480.0" y="46" class="kn kb">10</text><line x1="40.0" y1="74" x2="40.0" y2="88" class="ld"/><text x="40.0" y="100" class="lb">slowest</text><text x="40.0" y="113" class="lb">≈18 s</text><line x1="520.0" y1="74" x2="520.0" y2="88" class="ld"/><text x="520.0" y="100" class="lb">fastest</text><text x="520.0" y="113" class="lb">≈1.1 s</text></svg><svg class="keys" viewBox="0 0 560 172" xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="kt">Hold Mode + RIGHT keyboard: functions</text><rect x="1.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="40.0" y="68" class="kn">0</text><rect x="81.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="120.0" y="68" class="kn">2</text><rect x="161.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="200.0" y="68" class="kn">4</text><rect x="241.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="280.0" y="68" class="kn">5</text><rect x="321.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="360.0" y="68" class="kn">7</text><rect x="401.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="440.0" y="68" class="kn">9</text><rect x="481.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="520.0" y="68" class="kn">11</text><rect x="56.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="80.0" y="46" class="kn kb">1</text><rect x="136.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="160.0" y="46" class="kn kb">3</text><rect x="296.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="320.0" y="46" class="kn kb">6</text><rect x="376.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="400.0" y="46" class="kn kb">8</text><rect x="456.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="480.0" y="46" class="kn kb">10</text><line x1="40.0" y1="74" x2="40.0" y2="88" class="ld"/><text x="40.0" y="100" class="lb">skip</text><line x1="80.0" y1="52" x2="80.0" y2="128" class="ld"/><text x="80.0" y="140" class="lb">flip</text><line x1="120.0" y1="74" x2="120.0" y2="88" class="ld"/><text x="120.0" y="100" class="lb">auto</text><text x="120.0" y="113" class="lb">skip</text><line x1="160.0" y1="52" x2="160.0" y2="128" class="ld"/><text x="160.0" y="140" class="lb">auto</text><text x="160.0" y="153" class="lb">flip</text><line x1="200.0" y1="74" x2="200.0" y2="88" class="ld"/><text x="200.0" y="100" class="lb">feedback</text><text x="200.0" y="113" class="lb">0</text><line x1="280.0" y1="74" x2="280.0" y2="88" class="ld"/><text x="280.0" y="100" class="lb">35%</text><line x1="320.0" y1="52" x2="320.0" y2="128" class="ld"/><text x="320.0" y="140" class="lb">60%</text><line x1="360.0" y1="74" x2="360.0" y2="88" class="ld"/><text x="360.0" y="100" class="lb">85%</text><line x1="400.0" y1="52" x2="400.0" y2="128" class="ld"/><text x="400.0" y="140" class="lb">petals</text><text x="400.0" y="153" class="lb">still</text><line x1="440.0" y1="74" x2="440.0" y2="88" class="ld"/><text x="440.0" y="100" class="lb">slow</text><line x1="480.0" y1="52" x2="480.0" y2="128" class="ld"/><text x="480.0" y="140" class="lb">fast</text><line x1="520.0" y1="74" x2="520.0" y2="88" class="ld"/><text x="520.0" y="100" class="lb">shape</text><text x="520.0" y="113" class="lb">str/bar/mem</text></svg></div>
+  <h3>Try</h3><ul class="tips"><li>Freeze one side and keep playing into the other: a loop against a live resonator.</li><li>Auto-skip and auto-flip fire on the peaks of petals 4 and 5, so they arrive in slow, uneven waves.</li><li>Feedback 85% with a slow clock smears into a drone; turn Mix down to hear the dry room under it.</li></ul>
+</section>
+<section class="fw">
+  <div class="fwhead"><span class="num">2</span><div><h2>Knot</h2><p class="tag">The resonators played by two shift registers.</p></div>
+  <span class="file">dist/wingie-alt-2-knot.bin</span></div>
+  <p class="idea">After the Double Knot in DIGITAMBLAMAH and Rob Hordijk's rungler: each side has a clock, a
+    data oscillator and an 8-bit shift register. On every clock the register shifts, and its last
+    three bits (0–7) either <b>strike</b> one of the nine resonators, <b>step the pitch</b>
+    (0, 2, 3, 5, 7, 10, 12, 14 semitones), or both. Left open, the pattern keeps mutating; lock it
+    and it repeats every eight clocks. The microphone still rings the resonators as usual.</p>
+  <table class="ctl"><tr><td><b>Keys</b></td><td>Pick that side's note.</td></tr><tr><td><b>Tap Mode</b></td><td>Behaviour: strike (white) → melody (yellow) → both (purple).</td></tr><tr><td><b>Hold Mode + left keyboard</b></td><td>Clock rate: key 0 = 0.5 Hz … key 11 = 16 Hz.</td></tr><tr><td><b>Hold Mode + right keyboard</b></td><td>Clock source, loop lock, data ratio, strike length (map).</td></tr><tr><td><b>Octave switch</b></td><td>Octave.</td></tr><tr><td><b>Faders</b></td><td>Stock: Mix, Decay, Volume.</td></tr><tr><td><b>LEDs</b></td><td>Colour = behaviour; flashes on every clock. A locked loop inverts it (lit, dips to red on each clock).</td></tr></table>
+  
+  <div class="maps"><svg class="keys" viewBox="0 0 560 172" xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="kt">Hold Mode + LEFT keyboard: clock rate</text><rect x="1.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="40.0" y="68" class="kn">0</text><rect x="81.0" y="20" width="78.0" height="54" rx="3" class="w"/><text x="120.0" y="68" class="kn">2</text><rect x="161.0" y="20" width="78.0" height="54" rx="3" class="w"/><text x="200.0" y="68" class="kn">4</text><rect x="241.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="280.0" y="68" class="kn">5</text><rect x="321.0" y="20" width="78.0" height="54" rx="3" class="w"/><text x="360.0" y="68" class="kn">7</text><rect x="401.0" y="20" width="78.0" height="54" rx="3" class="w"/><text x="440.0" y="68" class="kn">9</text><rect x="481.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="520.0" y="68" class="kn">11</text><rect x="56.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="80.0" y="46" class="kn kb">1</text><rect x="136.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="160.0" y="46" class="kn kb">3</text><rect x="296.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="320.0" y="46" class="kn kb">6</text><rect x="376.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="400.0" y="46" class="kn kb">8</text><rect x="456.0" y="20" width="48.0" height="32" rx="3" class="b"/><text x="480.0" y="46" class="kn kb">10</text><line x1="40.0" y1="74" x2="40.0" y2="88" class="ld"/><text x="40.0" y="100" class="lb">0.5 Hz</text><line x1="280.0" y1="74" x2="280.0" y2="88" class="ld"/><text x="280.0" y="100" class="lb">2.4 Hz</text><line x1="520.0" y1="74" x2="520.0" y2="88" class="ld"/><text x="520.0" y="100" class="lb">16 Hz</text></svg><svg class="keys" viewBox="0 0 560 172" xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="kt">Hold Mode + RIGHT keyboard</text><rect x="1.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="40.0" y="68" class="kn">0</text><rect x="81.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="120.0" y="68" class="kn">2</text><rect x="161.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="200.0" y="68" class="kn">4</text><rect x="241.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="280.0" y="68" class="kn">5</text><rect x="321.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="360.0" y="68" class="kn">7</text><rect x="401.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="440.0" y="68" class="kn">9</text><rect x="481.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="520.0" y="68" class="kn">11</text><rect x="56.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="80.0" y="46" class="kn kb">1</text><rect x="136.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="160.0" y="46" class="kn kb">3</text><rect x="296.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="320.0" y="46" class="kn kb">6</text><rect x="376.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="400.0" y="46" class="kn kb">8</text><rect x="456.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="480.0" y="46" class="kn kb">10</text><line x1="40.0" y1="74" x2="40.0" y2="88" class="ld"/><text x="40.0" y="100" class="lb">clock:</text><text x="40.0" y="113" class="lb">internal</text><line x1="80.0" y1="52" x2="80.0" y2="128" class="ld"/><text x="80.0" y="140" class="lb">clock:</text><text x="80.0" y="153" class="lb">input hits</text><line x1="120.0" y1="74" x2="120.0" y2="88" class="ld"/><text x="120.0" y="100" class="lb">clock:</text><text x="120.0" y="113" class="lb">other side</text><line x1="160.0" y1="52" x2="160.0" y2="128" class="ld"/><text x="160.0" y="140" class="lb">lock</text><text x="160.0" y="153" class="lb">loop</text><line x1="200.0" y1="74" x2="200.0" y2="88" class="ld"/><text x="200.0" y="100" class="lb">data</text><text x="200.0" y="113" class="lb">×0.37</text><line x1="280.0" y1="74" x2="280.0" y2="88" class="ld"/><text x="280.0" y="100" class="lb">×0.71</text><line x1="320.0" y1="52" x2="320.0" y2="128" class="ld"/><text x="320.0" y="140" class="lb">×1.37</text><line x1="360.0" y1="74" x2="360.0" y2="88" class="ld"/><text x="360.0" y="100" class="lb">×2.9</text><line x1="400.0" y1="52" x2="400.0" y2="128" class="ld"/><text x="400.0" y="140" class="lb">strike</text><text x="400.0" y="153" class="lb">1 ms</text><line x1="440.0" y1="74" x2="440.0" y2="88" class="ld"/><text x="440.0" y="100" class="lb">3 ms</text><line x1="480.0" y1="52" x2="480.0" y2="128" class="ld"/><text x="480.0" y="140" class="lb">10 ms</text><line x1="520.0" y1="74" x2="520.0" y2="88" class="ld"/><text x="520.0" y="100" class="lb">30 ms</text></svg></div>
+  <h3>Try</h3><ul class="tips"><li>Clock one side from the other (right keyboard, key 2): two knots in lock-step, like the Double Knot's linked voices.</li><li>Clock from input hits (key 1) and tap the Wingie's body: each knock advances the register.</li><li>Melody mode with the loop locked gives an eight-step riff; unlock it to let it drift away.</li></ul>
+</section>
+<section class="fw">
+  <div class="fwhead"><span class="num">3</span><div><h2>Four Bit Modulo</h2><p class="tag">Four Bit Modulo Phase Triplex for Violin, Piano and Cello (2023), self-playing.</p></div>
+  <span class="file">dist/wingie-alt-3-fourbit.bin</span></div>
+  <p class="idea">Your score, as a firmware. A 64-bit pattern (four bars of 16ths) is sampled from noise at the
+    input: 1 = a staccato note, 0 = a rest. At power-up the pattern comes from noise seeded with the
+    underpass coordinates, 41.814011, −71.406527. Three loops phase against each other: violin
+    4 bars (64 steps), piano 4¼ (68), cello 4½ (72). The left resonator is the violin, the right is
+    the cello, and three modes on each side form the piano in the middle.</p>
+  <table class="ctl"><tr><td><b>Left keys / right keys</b></td><td>Violin note (C4–B4) / cello note (C2–B2). The octave switches move them.</td></tr><tr><td><b>Tap Mode L</b></td><td>Capture a new pattern: two seconds of listening (fast white blink). Make some noise, or let the room do it.</td></tr><tr><td><b>Tap Mode R</b></td><td>Next movement: I (white) → II (yellow) → III (purple). Red = finished; Mode R starts again at I.</td></tr><tr><td><b>Hold Mode L + left keyboard</b></td><td>Tempo: key 6 = the score's tempo; key 0 = half, key 11 = ×1.8.</td></tr><tr><td><b>Hold Mode L + right keyboard</b></td><td>Key 0 = play / stop; key 1 = restart the movement.</td></tr><tr><td><b>Hold Mode R + left keyboard</b></td><td>Piano note (C3–B3).</td></tr><tr><td><b>Hold Mode R + right keyboard</b></td><td>Keys 0 / 1 / 2 mute violin / piano / cello.</td></tr><tr><td><b>Faders</b></td><td>Stock. The input still rings the strings, so you can play along.</td></tr><tr><td><b>LEDs</b></td><td>Colour = movement; they pulse with the violin (left) and cello (right) patterns.</td></tr></table>
+  <h3>The three movements</h3><table class=""><tr><th></th><th>as in the score</th></tr><tr><td>I</td><td>120 BPM 16ths. Each loop goes ff → pp over 12 passes, then fff → ppp. Snap pizzicato (an accent) on random loop onsets while loud.</td></tr><tr><td>II</td><td>16th-note triplets. New pitch material at the start of every loop (0, +3, +5, +7, −2, −5 semitones). One continuous crescendo, mf → fff, over three minutes.</td></tr><tr><td>III</td><td>130 BPM. Loop lengths cycle 3 → 7 → 8 → 4 beats. Three passes strict; three with tempo drift; three with tempo, dynamic and octave drift plus random pizzicati; then disintegration: notes drop out and the tempo sags until silence (about 2½ minutes in all).</td></tr></table>
+  <div class="maps"></div>
+  <h3>Try</h3><ul class="tips"><li>Capture under a bridge, in traffic, in a stairwell: every place writes a different piece.</li><li>Mute the piano and set the cello and violin a fifth apart for the plainest phasing.</li><li>The pattern is kept when you save (both Mode buttons, 3 s).</li></ul>
+</section>
+<section class="fw">
+  <div class="fwhead"><span class="num">4</span><div><h2>Tuned to the Ground</h2><p class="tag">The resonators tune themselves to the space you are in.</p></div>
+  <span class="file">dist/wingie-alt-4-ground.bin</span></div>
+  <p class="idea">“Architecture as an instrument tuned to the ground.” Hold the left Mode button and the Wingie
+    listens through its stereo microphone; each side analyses its own channel, and when you let go
+    the nine strongest resonances of the place become that side's resonator frequencies. The
+    excavated cavity under the highway, a stairwell, a tunnel or a kitchen each becomes a different
+    instrument. <b>Sitting in a Room</b> mode (after Alvin Lucier) keeps listening and, every six seconds,
+    pulls the tuning 20% toward whatever the room is reinforcing, so the space slowly takes over.</p>
+  <table class="ctl"><tr><td><b>Hold Mode L (≥ 0.6 s)</b></td><td>Listen. Both LEDs blink purple. Clap, stomp, hum, or let the room sound. Release to lock the tuning (it plays itself once).</td></tr><tr><td><b>Tap Mode L</b></td><td>Sitting in a Room on / off (right LED purple).</td></tr><tr><td><b>Tap Mode R</b></td><td>Next room slot of three (left LED white / yellow / purple). Listening writes into the current slot.</td></tr><tr><td><b>Keys 0–8</b></td><td>Mute / unmute resonators 1–9 on that side.</td></tr><tr><td><b>Key 9 / 10 / 11</b></td><td>Unmute all / copy the other side's room / knock (strike all nine).</td></tr><tr><td><b>Hold Mode R + keys 0–8</b></td><td>Strike one resonator: play the room like a set of bars.</td></tr><tr><td><b>Octave switch</b></td><td>Transpose that side's room down or up an octave.</td></tr><tr><td><b>Faders</b></td><td>Stock. Turn Mix down while listening for a cleaner reading (the resonators are then not heard by the mic).</td></tr></table>
+  
+  <div class="maps"><svg class="keys" viewBox="0 0 560 172" xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="kt">Keys (both sides)</text><rect x="1.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="40.0" y="68" class="kn">0</text><rect x="81.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="120.0" y="68" class="kn">2</text><rect x="161.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="200.0" y="68" class="kn">4</text><rect x="241.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="280.0" y="68" class="kn">5</text><rect x="321.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="360.0" y="68" class="kn">7</text><rect x="401.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="440.0" y="68" class="kn">9</text><rect x="481.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="520.0" y="68" class="kn">11</text><rect x="56.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="80.0" y="46" class="kn kb">1</text><rect x="136.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="160.0" y="46" class="kn kb">3</text><rect x="296.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="320.0" y="46" class="kn kb">6</text><rect x="376.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="400.0" y="46" class="kn kb">8</text><rect x="456.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="480.0" y="46" class="kn kb">10</text><line x1="40.0" y1="74" x2="40.0" y2="88" class="ld"/><text x="40.0" y="100" class="lb">mute 1</text><line x1="80.0" y1="52" x2="80.0" y2="128" class="ld"/><text x="80.0" y="140" class="lb">mute 2</text><line x1="120.0" y1="74" x2="120.0" y2="88" class="ld"/><text x="120.0" y="100" class="lb">mute 3</text><line x1="160.0" y1="52" x2="160.0" y2="128" class="ld"/><text x="160.0" y="140" class="lb">mute 4</text><line x1="200.0" y1="74" x2="200.0" y2="88" class="ld"/><text x="200.0" y="100" class="lb">mute 5</text><line x1="280.0" y1="74" x2="280.0" y2="88" class="ld"/><text x="280.0" y="100" class="lb">mute 6</text><line x1="320.0" y1="52" x2="320.0" y2="128" class="ld"/><text x="320.0" y="140" class="lb">mute 7</text><line x1="360.0" y1="74" x2="360.0" y2="88" class="ld"/><text x="360.0" y="100" class="lb">mute 8</text><line x1="400.0" y1="52" x2="400.0" y2="128" class="ld"/><text x="400.0" y="140" class="lb">mute 9</text><line x1="440.0" y1="74" x2="440.0" y2="88" class="ld"/><text x="440.0" y="100" class="lb">unmute</text><text x="440.0" y="113" class="lb">all</text><line x1="480.0" y1="52" x2="480.0" y2="128" class="ld"/><text x="480.0" y="140" class="lb">copy</text><text x="480.0" y="153" class="lb">other</text><line x1="520.0" y1="74" x2="520.0" y2="88" class="ld"/><text x="520.0" y="100" class="lb">knock</text></svg></div>
+  <h3>Try</h3><ul class="tips"><li>Listen for 3–5 seconds. Broadband sound (claps, a hand drum, wind) finds the room's modes best; a sung note finds itself.</li><li>Low rooms read best with the octave switch at 0; tiny spaces sound good pushed down an octave.</li><li>Rooms are saved with both Mode buttons held for 3 s: carry three places with you.</li></ul>
+</section>
+<section class="fw">
+  <div class="fwhead"><span class="num">5</span><div><h2>Relabi</h2><p class="tag">Sputtering, almost-a-beat pulses.</p></div>
+  <span class="file">dist/wingie-alt-5-relabi.bin</span></div>
+  <p class="idea">After John Berndt's relabi and the Rollz-5 → Wingie patch in BATH. Four slow sine waves per side
+    are summed; every upward zero crossing strikes the resonator, harder when the sum is moving
+    fast. Because the ratios are not simple, the result is always close to a pulse and never quite one.
+    Louder input pushes the waves faster (the Rollz's "drama"). <b>Drunk</b> lets each wave wander and
+    lets the summed wave bend the pitch.</p>
+  <table class="ctl"><tr><td><b>Keys</b></td><td>Pick that side's note.</td></tr><tr><td><b>Tap Mode</b></td><td>Drunk on / off (yellow).</td></tr><tr><td><b>Hold Mode + left keyboard</b></td><td>Ratio set for that side (see below).</td></tr><tr><td><b>Hold Mode + right keyboard</b></td><td>Speed: key 0 = 0.25 Hz … key 11 = 8 Hz.</td></tr><tr><td><b>Octave switch</b></td><td>Octave.</td></tr><tr><td><b>Faders</b></td><td>Stock.</td></tr><tr><td><b>LEDs</b></td><td>Flash on each pulse; colour = drunk (yellow) or steady (white).</td></tr></table>
+  
+  <div class="maps"><svg class="keys" viewBox="0 0 560 172" xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="kt">Hold Mode + LEFT keyboard: ratio sets</text><rect x="1.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="40.0" y="68" class="kn">0</text><rect x="81.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="120.0" y="68" class="kn">2</text><rect x="161.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="200.0" y="68" class="kn">4</text><rect x="241.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="280.0" y="68" class="kn">5</text><rect x="321.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="360.0" y="68" class="kn">7</text><rect x="401.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="440.0" y="68" class="kn">9</text><rect x="481.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="520.0" y="68" class="kn">11</text><rect x="56.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="80.0" y="46" class="kn kb">1</text><rect x="136.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="160.0" y="46" class="kn kb">3</text><rect x="296.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="320.0" y="46" class="kn kb">6</text><rect x="376.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="400.0" y="46" class="kn kb">8</text><rect x="456.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="480.0" y="46" class="kn kb">10</text><line x1="40.0" y1="74" x2="40.0" y2="88" class="ld"/><text x="40.0" y="100" class="lb">φ, √2</text><line x1="80.0" y1="52" x2="80.0" y2="128" class="ld"/><text x="80.0" y="140" class="lb">fifths</text><line x1="120.0" y1="74" x2="120.0" y2="88" class="ld"/><text x="120.0" y="100" class="lb">semi-</text><text x="120.0" y="113" class="lb">tones</text><line x1="160.0" y1="52" x2="160.0" y2="128" class="ld"/><text x="160.0" y="140" class="lb">e, π</text><line x1="200.0" y1="74" x2="200.0" y2="88" class="ld"/><text x="200.0" y="100" class="lb">5:4, 6:5</text><line x1="280.0" y1="74" x2="280.0" y2="88" class="ld"/><text x="280.0" y="100" class="lb">odd</text><text x="280.0" y="113" class="lb">harm.</text><line x1="320.0" y1="52" x2="320.0" y2="128" class="ld"/><text x="320.0" y="140" class="lb">near</text><text x="320.0" y="153" class="lb">unison</text><line x1="360.0" y1="74" x2="360.0" y2="88" class="ld"/><text x="360.0" y="100" class="lb">under-</text><text x="360.0" y="113" class="lb">tones</text><line x1="400.0" y1="52" x2="400.0" y2="128" class="ld"/><text x="400.0" y="140" class="lb">√3 √5</text><text x="400.0" y="153" class="lb">√7</text><line x1="440.0" y1="74" x2="440.0" y2="88" class="ld"/><text x="440.0" y="100" class="lb">7:4</text><text x="440.0" y="113" class="lb">11:8</text><line x1="480.0" y1="52" x2="480.0" y2="128" class="ld"/><text x="480.0" y="140" class="lb">+10%</text><line x1="520.0" y1="74" x2="520.0" y2="88" class="ld"/><text x="520.0" y="100" class="lb">odd</text><text x="520.0" y="113" class="lb">ratios</text></svg></div>
+  <h3>Try</h3><ul class="tips"><li>Different ratio sets left and right give two relabi lines that never agree.</li><li>Near-unison (key 6) at low speed gives slow swells instead of pulses.</li></ul>
+</section>
+<section class="fw">
+  <div class="fwhead"><span class="num">6</span><div><h2>Metastaseis</h2><p class="tag">Glissando clouds, after Xenakis.</p></div>
+  <span class="file">dist/wingie-alt-6-metastaseis.bin</span></div>
+  <p class="idea">Eighteen single resonances (nine per side, alternating) slide in straight lines of pitch from
+    chord A to chord B, which together draw a ruled surface in sound, the geometry Xenakis carried from
+    <i>Metastaseis</i> into the Philips Pavilion. Dust, tiny random strikes, keeps the mass sounding.
+    The louder the input, the denser the dust: single shots become a cloud, the "gunfire" turning into mass.</p>
+  <table class="ctl"><tr><td><b>Left keys / right keys</b></td><td>Toggle notes in chord A / chord B (octave switches move each chord). Voices spread over three octaves.</td></tr><tr><td><b>Tap Mode L</b></td><td>Glide to the other chord (yellow while moving).</td></tr><tr><td><b>Tap Mode R</b></td><td>Back-and-forth forever (purple).</td></tr><tr><td><b>Hold Mode L + left keyboard</b></td><td>Glide time: 2, 4, 6, 10, 15, 20, 30, 45, 60, 90, 120, 180 s.</td></tr><tr><td><b>Hold Mode L + right keyboard</b></td><td>Dust: key 0 = only from the input; keys 1–11 = 0.5 … 200 strikes / s.</td></tr><tr><td><b>Hold Mode R + left keyboard</b></td><td>Stagger: key 0 = all voices move together … key 11 = each one leaves in turn.</td></tr><tr><td><b>Hold Mode R + right keyboard</b></td><td>Key 0 = jump to A; key 1 = jump to B; key 2 = stop where it is.</td></tr><tr><td><b>Faders</b></td><td>Stock. Long Decay lets the lines blur into each other.</td></tr><tr><td><b>LEDs</b></td><td>Blink length shows how close you are to A (left) and B (right).</td></tr></table>
+  
+  <div class="maps"><svg class="keys" viewBox="0 0 560 172" xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="kt">Hold Mode L + LEFT keyboard: glide time</text><rect x="1.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="40.0" y="68" class="kn">0</text><rect x="81.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="120.0" y="68" class="kn">2</text><rect x="161.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="200.0" y="68" class="kn">4</text><rect x="241.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="280.0" y="68" class="kn">5</text><rect x="321.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="360.0" y="68" class="kn">7</text><rect x="401.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="440.0" y="68" class="kn">9</text><rect x="481.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="520.0" y="68" class="kn">11</text><rect x="56.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="80.0" y="46" class="kn kb">1</text><rect x="136.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="160.0" y="46" class="kn kb">3</text><rect x="296.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="320.0" y="46" class="kn kb">6</text><rect x="376.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="400.0" y="46" class="kn kb">8</text><rect x="456.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="480.0" y="46" class="kn kb">10</text><line x1="40.0" y1="74" x2="40.0" y2="88" class="ld"/><text x="40.0" y="100" class="lb">2 s</text><line x1="80.0" y1="52" x2="80.0" y2="128" class="ld"/><text x="80.0" y="140" class="lb">4</text><line x1="120.0" y1="74" x2="120.0" y2="88" class="ld"/><text x="120.0" y="100" class="lb">6</text><line x1="160.0" y1="52" x2="160.0" y2="128" class="ld"/><text x="160.0" y="140" class="lb">10</text><line x1="200.0" y1="74" x2="200.0" y2="88" class="ld"/><text x="200.0" y="100" class="lb">15</text><line x1="280.0" y1="74" x2="280.0" y2="88" class="ld"/><text x="280.0" y="100" class="lb">20</text><line x1="320.0" y1="52" x2="320.0" y2="128" class="ld"/><text x="320.0" y="140" class="lb">30</text><line x1="360.0" y1="74" x2="360.0" y2="88" class="ld"/><text x="360.0" y="100" class="lb">45</text><line x1="400.0" y1="52" x2="400.0" y2="128" class="ld"/><text x="400.0" y="140" class="lb">60</text><line x1="440.0" y1="74" x2="440.0" y2="88" class="ld"/><text x="440.0" y="100" class="lb">90</text><line x1="480.0" y1="52" x2="480.0" y2="128" class="ld"/><text x="480.0" y="140" class="lb">120</text><line x1="520.0" y1="74" x2="520.0" y2="88" class="ld"/><text x="520.0" y="100" class="lb">180 s</text></svg></div>
+  <h3>Try</h3><ul class="tips"><li>Chord A a cluster, chord B wide fifths, 90 s glide, stagger 6: the opening of the piece in miniature.</li><li>Stop halfway (Mode R + right key 2) to hold a chord that belongs to neither.</li></ul>
+</section>
+<section class="fw">
+  <div class="fwhead"><span class="num">7</span><div><h2>Talking Drum</h2><p class="tag">Membranes squeezed by how you play.</p></div>
+  <span class="file">dist/wingie-alt-7-talkingdrum.bin</span></div>
+  <p class="idea">“The drum has been the communicator since the beginning of time.” The resonators take the
+    shape of a circular membrane and an octave lower than stock. In <b>Rise</b> the louder you play, the
+    higher the drum, as if squeezing the cords. In <b>Fall</b> every stroke starts high and glides down.
+    MIDI channel pressure squeezes too.</p>
+  <table class="ctl"><tr><td><b>Keys</b></td><td>Drum pitch for that side.</td></tr><tr><td><b>Tap Mode</b></td><td>Rise (white) / Fall (yellow).</td></tr><tr><td><b>Hold Mode + left keyboard</b></td><td>Bend depth: key 0 = 1 semitone … key 11 = an octave.</td></tr><tr><td><b>Hold Mode + right keyboard</b></td><td>Glide, shape, stroke, sensitivity (map).</td></tr><tr><td><b>Octave switch</b></td><td>Octave.</td></tr><tr><td><b>Faders</b></td><td>Stock. Short Decay for talking, long for gongs.</td></tr><tr><td><b>LEDs</b></td><td>Flash on each stroke; lit while squeezed.</td></tr></table>
+  
+  <div class="maps"><svg class="keys" viewBox="0 0 560 172" xmlns="http://www.w3.org/2000/svg"><text x="0" y="12" class="kt">Hold Mode + RIGHT keyboard</text><rect x="1.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="40.0" y="68" class="kn">0</text><rect x="81.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="120.0" y="68" class="kn">2</text><rect x="161.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="200.0" y="68" class="kn">4</text><rect x="241.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="280.0" y="68" class="kn">5</text><rect x="321.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="360.0" y="68" class="kn">7</text><rect x="401.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="440.0" y="68" class="kn">9</text><rect x="481.0" y="20" width="78.0" height="54" rx="3" class="w u"/><text x="520.0" y="68" class="kn">11</text><rect x="56.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="80.0" y="46" class="kn kb">1</text><rect x="136.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="160.0" y="46" class="kn kb">3</text><rect x="296.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="320.0" y="46" class="kn kb">6</text><rect x="376.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="400.0" y="46" class="kn kb">8</text><rect x="456.0" y="20" width="48.0" height="32" rx="3" class="b u"/><text x="480.0" y="46" class="kn kb">10</text><line x1="40.0" y1="74" x2="40.0" y2="88" class="ld"/><text x="40.0" y="100" class="lb">glide</text><text x="40.0" y="113" class="lb">40 ms</text><line x1="80.0" y1="52" x2="80.0" y2="128" class="ld"/><text x="80.0" y="140" class="lb">80</text><line x1="120.0" y1="74" x2="120.0" y2="88" class="ld"/><text x="120.0" y="100" class="lb">150</text><line x1="160.0" y1="52" x2="160.0" y2="128" class="ld"/><text x="160.0" y="140" class="lb">300</text><line x1="200.0" y1="74" x2="200.0" y2="88" class="ld"/><text x="200.0" y="100" class="lb">600</text><line x1="280.0" y1="74" x2="280.0" y2="88" class="ld"/><text x="280.0" y="100" class="lb">1.2 s</text><line x1="320.0" y1="52" x2="320.0" y2="128" class="ld"/><text x="320.0" y="140" class="lb">mem-</text><text x="320.0" y="153" class="lb">brane</text><line x1="360.0" y1="74" x2="360.0" y2="88" class="ld"/><text x="360.0" y="100" class="lb">bar</text><line x1="400.0" y1="52" x2="400.0" y2="128" class="ld"/><text x="400.0" y="140" class="lb">string</text><line x1="440.0" y1="74" x2="440.0" y2="88" class="ld"/><text x="440.0" y="100" class="lb">stroke</text><text x="440.0" y="113" class="lb">on/off</text><line x1="480.0" y1="52" x2="480.0" y2="128" class="ld"/><text x="480.0" y="140" class="lb">sens.</text><text x="480.0" y="153" class="lb">normal</text><line x1="520.0" y1="74" x2="520.0" y2="88" class="ld"/><text x="520.0" y="100" class="lb">sens.</text><text x="520.0" y="113" class="lb">high</text></svg></div>
+  <h3>Try</h3><ul class="tips"><li>Fall with a 300 ms glide and a deep bend sounds like speech.</li><li>Turn the stroke off (right key 9) to hear only what the microphone excites.</li></ul>
+</section>
+
+<section>
+<div class="fwhead"><span class="num">8</span><div><h2>Fish for Wingie</h2><p class="tag">Write your own Wingie, in a language like the Shnth's fish.</p></div>
+<span class="file">dist/wingie-alt-8-fish.bin</span></div>
+<p class="idea">On the Shbobo Shnth you write <i>fish</i>: words in brackets, nested, each one a little machine,
+with letters on the end for more of the same (<code>leak</code>, <code>leakb</code>, <code>leakc</code> …). Fish for Wingie is a dialect of that idea for this
+instrument: the inputs are the Wingie's microphones, keys, faders and switches, and the central word is
+<code>(ring …)</code>, the Wingie's own nine-resonator bank. Programs live in twelve slots. You edit them from a computer
+over USB and they swap in live while the Wingie keeps playing.</p>
+<div class="box">The words and their meanings are this firmware's own, modelled on the Shnth's vocabulary as it appears in your
+patches (<code>dust</code>, <code>togo</code>, <code>leak</code>, <code>wheel</code>, <code>haze</code>, <code>modo</code>, <code>lights</code>, <code>left</code>, <code>right</code>), not a copy of Shbobo's language.
+Shnth programs will not run as they are, but they translate almost word for word; slot 1 is <i>Pleasantly Drunk, With Wings</i> rewritten this way.</div>
+<h3>On the panel</h3>
+<table class="ctl"><tr><td><b>Tap Mode L / Mode R</b></td><td>Next / previous program.</td></tr><tr><td><b>Hold Mode L + left key n</b></td><td>Load slot n (0–11).</td></tr><tr><td><b>Hold Mode R + right key n</b></td><td>Save the running program into slot n.</td></tr><tr><td><b>Keys, octave switches</b></td><td>Free for your program: <code>(key 3)</code>, <code>(note)</code>, <code>(hit)</code>, <code>(oct)</code> … (they are ignored while a Mode button is held).</td></tr><tr><td><b>Faders</b></td><td><code>(bar)</code> = Mix, <code>(barb)</code> = Decay, <code>(barc)</code> = Volume. Volume is also always the master output level.</td></tr><tr><td><b>LEDs</b></td><td>After a program loads: left = slot colour (0 white, 1 yellow, 2 red, 3 purple, repeating); right = red for slots 0–3, lit for 4–7, blinking for 8–11. Then they follow <code>(lights …)</code> if the program uses it.</td></tr></table>
+<h3>A first program</h3>
+<pre>{ ; my first fish: the left mic rings a string at the left key's note
+  (left (ring (mic) (note)))
+  ; the right side: a bar shape, rung by random dust as well as the mic
+  (right (ringb (plus (micb) (times 6 (dust -20))) (noteb) 1))
+}</pre>
+<p>A program is <code>{ … }</code>. Each expression is <code>(word argument argument …)</code>, and every argument is a number or
+another expression. Everything is a signal, computed 44 100 times a second. <code>;</code> starts a comment.</p>
+<h3>The rules</h3>
+<ul class="tips">
+<li><b>Pitch numbers.</b> Pitches and rates use one scale: 60 is middle C, 69 is 440 Hz, each step a semitone. Below zero it keeps going
+into rhythm: <code>(sine -36)</code> turns once a second, <code>(dust -12)</code> crackles four times a second. The same number can be a note or a tempo.</li>
+<li><b>Instances.</b> Add a letter a–h to any word for another one of it: <code>ring</code>, <code>ringb</code>, <code>ringc</code>. Inputs use it to pick which: <code>(mic)</code> is left, <code>(micb)</code> right.</li>
+<li><b>Reading a word back.</b> Write a word that needs arguments with none, e.g. <code>(ringb)</code>, and you get the output of the first
+<code>(ringb …)</code> in the program. That is how you reuse a signal, and how you patch <b>feedback</b>: a word that reads itself hears its
+own output from 16 samples (0.36 ms) ago.</li>
+<li><b>Outputs.</b> <code>(left x)</code>, <code>(right x)</code> and <code>(out x)</code> send x out and pass it through. A top-level expression with no output word inside goes to both sides.</li>
+<li><b>Budget.</b> Every word has a cost (in the reference). A program may spend 1500, where 1000 is what the stock Wingie DSP costs. A <code>ring</code> is the heavy one (250), so four rings plus a patch of modulation fit; up to four <code>ring</code>s and two <code>coco</code>s per program.</li>
+<li><b>Safety.</b> The output is DC-blocked and soft-limited. If a program blows up (infinity, not-a-number) its state is cleared and it carries on. A program that fails to compile never replaces the one playing.</li>
+</ul>
+<h3>Pitch numbers</h3>
+<table class="narrow"><tr><th>pitch number</th><th>rate</th><th>feels like</th></tr><tr><td><code>-100</code></td><td>0.0253 Hz  (39 s)</td><td>a slow tide</td></tr><tr><td><code>-60</code></td><td>0.255 Hz  (3.9 s)</td><td>one wave every 4 s</td></tr><tr><td><code>-36</code></td><td>1.02 Hz</td><td>1 per second</td></tr><tr><td><code>-24</code></td><td>2.04 Hz</td><td>2 per second</td></tr><tr><td><code>-12</code></td><td>4.09 Hz</td><td>4 per second</td></tr><tr><td><code>0</code></td><td>8.18 Hz</td><td>8 per second (16ths at 120)</td></tr><tr><td><code>24</code></td><td>32.7 Hz</td><td>C1, a low hum</td></tr><tr><td><code>36</code></td><td>65.4 Hz</td><td>C2</td></tr><tr><td><code>48</code></td><td>131 Hz</td><td>C3, the left keyboard's lowest key</td></tr><tr><td><code>60</code></td><td>262 Hz</td><td>C4, middle C</td></tr><tr><td><code>69</code></td><td>440 Hz</td><td>A 440</td></tr><tr><td><code>96</code></td><td>2093 Hz</td><td>C7</td></tr></table>
+</section>
+
+<section>
+<h3>Talking to the Wingie</h3>
+<p>Open <code>tools/fish-editor.html</code> in Chrome or Edge, press <i>connect</i>, choose the Wingie's port and write; ⌘⏎ runs the program.
+Any serial terminal at 115200 baud also works (Arduino's Serial Monitor, <code>screen /dev/cu.usbserial-… 115200</code>): paste a program and it compiles when its braces close.</p>
+<table class="ctl"><tr><th>type</th><th>and</th></tr><tr><td><code>{ … }</code></td><td>Compile and run. Replies <code>ok  N nodes, cost C/1500</code> or <code>error line:col message</code>. The new program takes over at once; the old one's ringing tail is cut.</td></tr><tr><td><code>ls</code></td><td>The twelve slots with the first comment of each (* = playing).</td></tr><tr><td><code>load n</code> / <code>save n</code></td><td>Run slot n / store the running program in slot n.</td></tr><tr><td><code>cat</code> / <code>cat n</code></td><td>Print the running program / slot n.</td></tr><tr><td><code>rm n</code> / <code>factory n</code></td><td>Put slot n back to its factory program.</td></tr><tr><td><code>words</code></td><td>The dictionary, as below.</td></tr><tr><td><code>stat</code></td><td>Nodes, cost, rings, cocos, measured CPU load and peak.</td></tr><tr><td><code>info</code> / <code>cpu</code></td><td>Firmware, version, CPU, free memory / CPU load and peak (resets the peak).</td></tr></table>
+<div class="box">The CPU budget was measured on a computer. On the Wingie itself, <code>stat</code> shows the real load. If the audio ever falls
+behind for about 60 ms, the firmware switches back to the program that was playing before and prints
+<code>! too heavy for the Wingie</code>.</div>
+<h3>Recipes</h3>
+<pre>; a pulse that is sometimes there: noise decides, 8 times a second
+(ring (times 6 (pulse 0) (gt (sh (noise) (pulse)) 0)) 60)
+
+; a melody from a shift register, in a scale
+(ring (times 6 (pulse -8)) (quant (plus 48 (times 24 (rungler (pulse) (square -13)))) 0 3 5 7 10))
+
+; Coco delay whose clock is played by the left keys
+(out (coco (ring (mic) (note)) (div (note) 72) 0.6))
+
+; feedback, held in check by soft: Mix fader = how much the ring hears itself
+(out (ring (plus (mic) (soft (times (bar) 15 (leak (ring) 70)))) (note) 2))
+
+; jump to the next program when something loud happens
+(jump (thresh (mic) 0.5))</pre>
+</section>
+
+<section>
+<h2 class="big">Fish words</h2>
+<p class="small">Arguments in [brackets] are optional. Cost is per instance; a program's budget is 1500, of which 150 is always taken by the engine itself.</p>
+<h3>The Wingie</h3><table class="words"><tr><th>word</th><th>what it does</th><th>cost</th></tr><tr><td><code>(mic)</code></td><td>left input (mic or line, per the source switch), -1..1</td><td>2</td></tr><tr><td><code>(micb)</code></td><td>right input</td><td>2</td></tr><tr><td><code>(in)</code></td><td>both inputs mixed to mono</td><td>2</td></tr><tr><td><code>(bar)</code></td><td>Mix fader, 0..1</td><td>3</td></tr><tr><td><code>(barb)</code></td><td>Decay fader, 0..1</td><td>2</td></tr><tr><td><code>(barc)</code></td><td>Volume fader, 0..1 (also always the master level)</td><td>3</td></tr><tr><td><code>(decay)</code></td><td>Decay fader as seconds (0.1..10), stock curve</td><td>2</td></tr><tr><td><code>(key [n])</code></td><td>gate: left key n (0-11) held; no n = any left key</td><td>2</td></tr><tr><td><code>(keyb [n])</code></td><td>gate: right key n held; no n = any right key</td><td>2</td></tr><tr><td><code>(note)</code></td><td>pitch of last left key (C3 = 48, + octave switch)</td><td>2</td></tr><tr><td><code>(noteb)</code></td><td>pitch of last right key (C4 = 60, + octave switch)</td><td>2</td></tr><tr><td><code>(hit)</code></td><td>one-sample trigger when a left key is pressed</td><td>2</td></tr><tr><td><code>(hitb)</code></td><td>one-sample trigger when a right key is pressed</td><td>2</td></tr><tr><td><code>(oct)</code></td><td>left octave switch: -1, 0, 1</td><td>2</td></tr><tr><td><code>(octb)</code></td><td>right octave switch: -1, 0, 1</td><td>2</td></tr><tr><td><code>(major)</code></td><td>gate: left Mode button held</td><td>2</td></tr><tr><td><code>(majorb)</code></td><td>gate: right Mode button held</td><td>2</td></tr><tr><td><code>(mnote)</code></td><td>last MIDI note number received</td><td>2</td></tr><tr><td><code>(mgate)</code></td><td>gate: a MIDI note is held</td><td>2</td></tr><tr><td><code>(mvel)</code></td><td>velocity of last MIDI note, 0..1</td><td>2</td></tr><tr><td><code>(cc n)</code></td><td>MIDI CC n (any channel), 0..1</td><td>2</td></tr></table><h3>Sources</h3><table class="words"><tr><th>word</th><th>what it does</th><th>cost</th></tr><tr><td><code>(sine pitch)</code></td><td>sine wave</td><td>56</td></tr><tr><td><code>(saw pitch)</code></td><td>rising saw</td><td>50</td></tr><tr><td><code>(tri pitch)</code></td><td>triangle</td><td>52</td></tr><tr><td><code>(square pitch [width])</code></td><td>square / pulse wave, width 0..1 (default 0.5)</td><td>52</td></tr><tr><td><code>(pulse pitch)</code></td><td>one-sample impulse per cycle (a clock, or an exciter)</td><td>59</td></tr><tr><td><code>(noise)</code></td><td>white noise</td><td>7</td></tr><tr><td><code>(dust rate)</code></td><td>random impulses, average rate as a pitch number; random heights 0..1</td><td>27</td></tr><tr><td><code>(wheel rate depth [center])</code></td><td>center + depth * sine(rate): a slow turning value</td><td>59</td></tr><tr><td><code>(haze trig lo hi [glide])</code></td><td>on each trigger glide (seconds, default 0.05) to a random value in lo..hi</td><td>44</td></tr><tr><td><code>(togo next jump v1 v2 ...)</code></td><td>step sequencer: next steps forward, jump goes to a random step</td><td>36</td></tr><tr><td><code>(rungler clock data [loop])</code></td><td>8-bit shift register; 3-bit output 0..1; loop &gt; 0.5 locks the pattern</td><td>30</td></tr><tr><td><code>(relabi rate [smear])</code></td><td>four summed LFOs; pulses at each upward zero crossing</td><td>100</td></tr></table><h3>Processors</h3><table class="words"><tr><th>word</th><th>what it does</th><th>cost</th></tr><tr><td><code>(leak x [pitch])</code></td><td>one-pole lowpass (default pitch 84 = 1 kHz)</td><td>25</td></tr><tr><td><code>(high x [pitch])</code></td><td>one-pole highpass (default pitch 36)</td><td>27</td></tr><tr><td><code>(res x pitch [q])</code></td><td>resonant bandpass, q 0..1 (default 0.9)</td><td>56</td></tr><tr><td><code>(ring x pitch [shape] [decay])</code></td><td>the Wingie: 9 resonators. shape 0 string, 1 bar, 2 membrane, 3 cave; decay in seconds (default Decay fader). max 4</td><td>250</td></tr><tr><td><code>(coco x [rate] [feedback] [freeze])</code></td><td>8-bit Coco delay; rate 0..1 is its clock (slower = longer, lower); max 2</td><td>50</td></tr><tr><td><code>(thresh x [level])</code></td><td>gate while the envelope of x is above level (default 0.1)</td><td>32</td></tr><tr><td><code>(sh x trig)</code></td><td>sample and hold x on each trigger</td><td>6</td></tr><tr><td><code>(flip trig)</code></td><td>toggles between 0 and 1 on each trigger</td><td>26</td></tr><tr><td><code>(count trig n)</code></td><td>counts 0..n-1 on triggers</td><td>32</td></tr><tr><td><code>(slew x seconds)</code></td><td>smooths x</td><td>13</td></tr><tr><td><code>(soft x [drive])</code></td><td>soft saturation, output stays within -1..1 (tame feedback loops)</td><td>32</td></tr><tr><td><code>(wave x amount)</code></td><td>wavefolder, amount 0..1</td><td>19</td></tr><tr><td><code>(crush x bits)</code></td><td>bit reduction (1..16 bits)</td><td>6</td></tr><tr><td><code>(srate x pitch)</code></td><td>sample-rate reduction: hold x at the rate of pitch</td><td>21</td></tr><tr><td><code>(quant pitch d1 d2 ...)</code></td><td>snap pitch to the listed scale degrees (0-11)</td><td>68</td></tr><tr><td><code>(pick index a b ...)</code></td><td>choose input by index (wraps)</td><td>17</td></tr></table><h3>Math</h3><table class="words"><tr><th>word</th><th>what it does</th><th>cost</th></tr><tr><td><code>(plus a b ...)</code> (or +)</td><td>sum</td><td>17</td></tr><tr><td><code>(minus a [b])</code> (or -)</td><td>a - b, or -a</td><td>5</td></tr><tr><td><code>(times a b ...)</code> (or *)</td><td>product</td><td>26</td></tr><tr><td><code>(div a b)</code> (or /)</td><td>a / b (safe)</td><td>7</td></tr><tr><td><code>(modo a b)</code></td><td>ring modulation (a * b)</td><td>5</td></tr><tr><td><code>(min a b ...)</code></td><td>smallest</td><td>13</td></tr><tr><td><code>(max a b ...)</code></td><td>largest</td><td>15</td></tr><tr><td><code>(abs x)</code></td><td>absolute value</td><td>2</td></tr><tr><td><code>(gt a b)</code></td><td>1 if a &gt; b else 0</td><td>5</td></tr><tr><td><code>(lt a b)</code></td><td>1 if a &lt; b else 0</td><td>3</td></tr></table><h3>Outputs</h3><table class="words"><tr><th>word</th><th>what it does</th><th>cost</th></tr><tr><td><code>(left x)</code></td><td>send x to the left output (passes x through)</td><td>5</td></tr><tr><td><code>(right x)</code></td><td>send x to the right output</td><td>3</td></tr><tr><td><code>(out x)</code></td><td>send x to both outputs</td><td>7</td></tr><tr><td><code>(lights x)</code></td><td>left LED follows x (passes x through)</td><td>2</td></tr><tr><td><code>(lightsb x)</code></td><td>right LED follows x</td><td>2</td></tr><tr><td><code>(jump trig [slot])</code></td><td>on trigger, load the next program (or slot 0-11)</td><td>7</td></tr></table>
+</section>
+
+<section>
+<h2 class="big">The twelve factory programs</h2>
+<p class="small">Also in <code>fish/</code> as text files. <code>factory n</code> restores one if you have written over it.</p>
+<div class="prog"><div class="ph"><span>slot 0</span> wingie</div><pre>{ ; wingie: the stock String mode written in fish
+  ; keys pick the note, Mix fader = (bar), Decay fader sets ring decay
+  (left  (plus (times (ring (mic) (note) 0) (bar))   (times (mic) (minus 1 (bar)))))
+  (right (plus (times (ringb (micb) (noteb) 0) (bar)) (times (micb) (minus 1 (bar)))))
+}</pre></div><div class="prog"><div class="ph"><span>slot 1</span> pleasantly drunk, with wings</div><pre>{ ; pleasantly drunk, with wings: random pulses and wind ring the
+  ; Wingie, then two Coco delays
+  ; with different clocks left and right make a pseudo reverb
+  (left  (plus (ring (plus (times 6 (dust (wheel -40 20 -10)))
+                           (times (leak (noise) 60) (wheelb -70 0.6 0.6))
+                           (mic))
+                     (note) 0)
+               (coco (ring) 0.33 0.6)))
+  (right (plus (ringb (plus (times 6 (dustb (wheelc -47 20 -12)))
+                            (times (leakb (noise) 55) (wheeld -63 0.6 0.6))
+                            (micb))
+                      (noteb) 2)
+               (cocob (ringb) 0.41 0.55)))
+}</pre></div><div class="prog"><div class="ph"><span>slot 2</span> knot</div><pre>{ ; knot: two runglers play the rings: a Double Knot inside the Wingie
+  (left  (ring (plus (times 6 (pulse (wheel -30 6 -12))) (mic))
+               (plus (note) (times 12 (rungler (pulse) (square -5)))) 0))
+  (right (ringb (plus (times 6 (pulseb (wheelb -33 6 -16))) (micb))
+                (plus (noteb) (times 7 (runglerb (pulseb) (squareb -9)))) 1))
+}</pre></div><div class="prog"><div class="ph"><span>slot 3</span> relabi</div><pre>{ ; relabi: summed LFOs pulse at their zero crossings; hold key B to get drunk
+  (left  (ring (plus (times 6 (relabi -22 (key 11))) (mic)) (note) 1))
+  (right (ringb (plus (times 6 (relabib -19 (keyb 11))) (micb)) (noteb) 1))
+}</pre></div><div class="prog"><div class="ph"><span>slot 4</span> underpass</div><pre>{ ; underpass: noise decides each 16th: 1 plays, 0 rests. left and right clocks
+  ; differ slightly so the loops phase (a tiny Four Bit Modulo)
+  (left  (ring (times 6 (pulse 0) (gt (sh (noise) (pulse)) 0))
+               (togo (pulsec -26) (dust -50) 60 63 67 70 72) 0))
+  (right (ringb (times 6 (pulseb 0.3) (gt (shb (noise) (pulseb)) 0))
+                (togob (pulsed -27) (dustb -50) 36 43 48 39) 0))
+}</pre></div><div class="prog"><div class="ph"><span>slot 5</span> talking drum</div><pre>{ ; talking drum: membranes squeezed by loudness: play louder, the drum talks higher
+  (left  (ring (mic)  (plus (note) -12 (times 30 (leak (abs (mic)) 20))) 2))
+  (right (ringb (micb) (plus (noteb) -12 (times 30 (leakb (abs (micb)) 20))) 2))
+}</pre></div><div class="prog"><div class="ph"><span>slot 6</span> cave choir</div><pre>{ ; cave choir: the factory cave bank, drifting: haze walks its pitch on random dust
+  (left  (ring (plus (mic) (times 3 (dust -10))) (haze (dustb -40) 40 52 2) 3))
+  (right (ringb (plus (micb) (times 3 (dustc -11))) (hazeb (dustd -42) 40 52 2) 3))
+}</pre></div><div class="prog"><div class="ph"><span>slot 7</span> bath</div><pre>{ ; bath: relabi pulses -&gt; the Wingie -&gt; a resonant filter -&gt; two Coco
+  ; delays, panned by one slow LFO and its inverse (verso / inverso)
+  (left  (times 2.5 (coco (res (ring (plus (times 6 (relabi -18 0.7)) (mic)) (note) 1)
+                           (wheel -50 18 80) 0.8)
+                      0.45 0.5)
+                (wheelb -48 0.5 0.5)))
+  (right (times 2.5 (cocob (res) 0.52 0.5) (minus 1 (wheelb))))
+}</pre></div><div class="prog"><div class="ph"><span>slot 8</span> digitamblamah</div><pre>{ ; digitamblamah: binary sequences trigger short tones; the two
+  ; registers also FM an oscillator that runs through the Coco
+  (left  (ring (times 6 (pulse -6) (rungler (pulse) (square -11)))
+               (plus (note) (times 12 (rungler))) 0))
+  (right (ringb (times 6 (pulseb -5.5) (runglerb (pulseb) (squareb -13)))
+                (plus (noteb) (times 12 (runglerb))) 0))
+  (out (times 0.3 (coco (sine (plus 72 (times 24 (rungler) (runglerb)))) 0.2 0.4)))
+}</pre></div><div class="prog"><div class="ph"><span>slot 9</span> midi</div><pre>{ ; midi: play the Wingie from MIDI: the note tunes the ring, held notes rain dust
+  (out (ring (plus (in) (times 6 (mvel) (dust (plus 20 (times 50 (mgate))))))
+             (mnote) 0))
+}</pre></div><div class="prog"><div class="ph"><span>slot 10</span> lights</div><pre>{ ; lights: a ring that hears itself: its own output fed back through a leak.
+  ; Mix fader = feedback amount. the LEDs follow the sound
+  (out (times 0.5 (lights (ring (plus (mic) (soft (times (bar) 15 (leak (ring) 70)))) (note) 2))))
+}</pre></div><div class="prog"><div class="ph"><span>slot 11</span> blank</div><pre>{ ; blank: start here
+  (left (ring (mic) (note))) (right (ringb (micb) (noteb))) }</pre></div>
+</section>
+
+<section>
+<h2 class="big">Under the hood</h2>
+<div class="two"><div>
+<h3>Folders</h3>
+<pre>firmware/WingieAlt/   the Arduino sketch
+  WingieAlt.ino       hardware: codec, I2S, keys,
+                      faders, LEDs, MIDI, serial
+  src/engine/         sound engine (no Arduino):
+    modal.h           the Wingie resonator, ported
+    coco.h            8-bit delay, petal ring
+    generators.h      rungler, relabi, dust …
+    roomtune.h        room listener
+    fish.h            Fish compiler + VM
+  src/personalities/  the eight firmwares
+host/, tests/         simulator, tests, demos
+tools/                build, flash, smoke test,
+                      Fish editor
+manual/               this manual's source</pre>
+</div><div>
+<h3>Building</h3>
+<pre>arduino-cli core install esp32:esp32@2.0.4
+arduino-cli lib install "MIDI Library" \
+                        "Adafruit AW9523"
+tools/build.sh          # all eight -> dist/
+tools/build.sh 8        # just Fish
+tools/test.sh           # host test suite
+python3 manual/build_manual.py</pre>
+<h3>How a firmware is made</h3>
+<p>Each one is a class with <code>control()</code> (every 2 ms on core 1: keys, faders, LEDs) and <code>audio()</code>
+(every 64 samples on core 0). The same class runs in the computer simulator, which is how the tests and demos are made.
+The resonator is a line-by-line port of Meng Qi's <code>controlledModalRotation</code>, including its anti-feedback guard.</p>
+</div></div>
+<h3>Credits</h3>
+<p class="small">Wingie2 hardware, firmware and resonator design: Meng Qi (with Dave Seidel), GPLv3. Ciat-Lonbarde instruments
+(Coco, Quantussy, Rollz): Peter Blasser. The rungler: Rob Hordijk. Relabi: John Berndt. <i>Metastaseis</i>: Iannis Xenakis.
+<i>I Am Sitting in a Room</i>: Alvin Lucier. Shbobo Shnth and fish: Peter Blasser. This collection is GPLv3 like the firmware it grows from.</p>
+</section>
+</body></html>

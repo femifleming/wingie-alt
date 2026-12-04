@@ -1,0 +1,4 @@
+build/
+.DS_Store
+# firmware images are built by tools/build.sh (they embed the paths of the machine that built them)
+dist/
